@@ -13,4 +13,16 @@ public class HomeScreenController {
             e.printStackTrace();
         }
     }
+     @FXML
+    void Definicoes(ActionEvent event){
+        try {
+            App.setRoot("definicoes");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+     @FXML
+    void Sair(ActionEvent event){
+        System.exit(0);
+    }
 }
