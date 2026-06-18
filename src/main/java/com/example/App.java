@@ -17,14 +17,13 @@ public class App extends Application {
     private static Scene scene;
 
     @Override
-    public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("janela"), 1280  , 720);
+    public void start(Stage stage) throws Exception {
+        Parent root = FXMLLoader.load(getClass().getResource("janela.fxml"));
+        scene = new Scene(root); 
+        
         stage.setScene(scene);
-        stage.setTitle("Go Game");
+        stage.setTitle("Jogo de Go");
         stage.show();
-        stage.setMinWidth(1280);
-        stage.setMinHeight(720);
-        stage.setResizable(false);
     }
 
     static void setRoot(String fxml) throws IOException {

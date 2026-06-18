@@ -2,8 +2,10 @@ package com.example;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import java.net.URL;
@@ -13,59 +15,60 @@ public class definicoesController {
     @FXML private ToggleButton toggleSom;
     @FXML private ToggleButton toggleOpcao2;
     @FXML private ToggleButton toggleOpcao3;
+    @FXML private ToggleGroup grupoDefinicoes;
     @FXML private Slider sliderVolume;
 
+    // Mantido estático para partilha global
     private static MediaPlayer mediaPlayer;
+
+    public static MediaPlayer getMediaPlayer() { return mediaPlayer; }
+    public static void setMediaPlayer(MediaPlayer mp) { mediaPlayer = mp; }
 
     @FXML
     public void initialize() {
-        // 1. Carregar as configurações salvas do ficheiro JSON
         ConfiguracoesAudio configSalva = ConfiguracoesAudio.carregar();
 
-        // 2. Aplicar os valores guardados aos componentes do JavaFX
+        // 1. Sincroniza a interface com os valores guardados
         sliderVolume.setValue(configSalva.volume);
         toggleSom.setSelected(configSalva.somAtivo);
-        toggleOpcao2.setSelected(configSalva.opcao2Ativa); // Aplicado
-        toggleOpcao3.setSelected(configSalva.opcao3Ativa); // Aplicado
+        toggleOpcao2.setSelected(configSalva.opcao2Ativa); 
+        toggleOpcao3.setSelected(configSalva.opcao3Ativa); 
 
-        // 3. Inicializar o MediaPlayer
-        if (mediaPlayer == null) {
-            try {
-                URL resource = getClass().getResource("/com/example/soundtrack.mp3");
-                if (resource != null) {
-                    Media media = new Media(resource.toExternalForm());
-                    mediaPlayer = new MediaPlayer(media);
-                    mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-                }
-            } catch (Exception e) {
-                System.out.println("Erro ao carregar áudio: " + e.getMessage());
-            }
-        }
-
-        // 4. Configurar o estado inicial do som
+        // 2. Se o mediaPlayer já existe (veio da Home), apenas atualiza o volume atual da tela
         if (mediaPlayer != null) {
             mediaPlayer.setVolume(configSalva.volume / 100.0);
-            if (configSalva.somAtivo) {
-                mediaPlayer.play();
-            } else {
-                mediaPlayer.pause();
-            }
         }
 
-        // 5. Definir o estilo visual correto dos toggles baseado no seu estado carregado
         atualizarEstiloToggle(toggleSom, toggleSom.isSelected());
         atualizarEstiloToggle(toggleOpcao2, toggleOpcao2.isSelected());
         atualizarEstiloToggle(toggleOpcao3, toggleOpcao3.isSelected());
         
         sliderVolume.setDisable(!toggleSom.isSelected());
 
-        // 6. Listener do Slider atualizado para salvar o estado de todos os botões
+        // Listener do Slider para alterar o volume em tempo real
         sliderVolume.valueProperty().addListener((observable, oldValue, newValue) -> {
             if (mediaPlayer != null) {
                 mediaPlayer.setVolume(newValue.doubleValue() / 100.0);
             }
-            // Guarda tudo ao arrastar o volume
             ConfiguracoesAudio.guardar(newValue.doubleValue(), toggleSom.isSelected(), toggleOpcao2.isSelected(), toggleOpcao3.isSelected());
+        });
+
+        grupoDefinicoes.selectedToggleProperty().addListener((observable, oldToggle, newToggle) -> {
+            if (newToggle != null) {
+                RadioButton rb = (RadioButton) newToggle;
+                int novoTamanho = 9;
+                if (rb.getText().contains("13x13")) novoTamanho = 13;
+                else if (rb.getText().contains("19x19")) novoTamanho = 19;
+                
+                ConfiguracoesAudio config = ConfiguracoesAudio.carregar();
+                config.tamanhoTabuleiro = novoTamanho;
+                config.matrizTabuleiro = null; 
+                
+                ConfiguracoesAudio.salvarEstadoJogo(
+                    config.tamanhoTabuleiro, config.vezAtual, config.historicoJogadas, 
+                    config.matrizTabuleiro, config.capturasPreto, config.capturasBranco
+                );
+            }
         });
     }
 
@@ -82,7 +85,6 @@ public class definicoesController {
                 mediaPlayer.pause();
             }
         }
-        // Guarda as alterações incluindo o novo estado do som
         ConfiguracoesAudio.guardar(sliderVolume.getValue(), ativo, toggleOpcao2.isSelected(), toggleOpcao3.isSelected());
     }
 
@@ -90,8 +92,6 @@ public class definicoesController {
     void handleToggleOpcao2(ActionEvent event) {
         boolean ativa = toggleOpcao2.isSelected();
         atualizarEstiloToggle(toggleOpcao2, ativa);
-        
-        // Guarda as alterações incluindo o novo estado da opção 2
         ConfiguracoesAudio.guardar(sliderVolume.getValue(), toggleSom.isSelected(), ativa, toggleOpcao3.isSelected());
     }
 
@@ -99,8 +99,6 @@ public class definicoesController {
     void handleToggleOpcao3(ActionEvent event) {
         boolean ativa = toggleOpcao3.isSelected();
         atualizarEstiloToggle(toggleOpcao3, ativa);
-        
-        // Guarda as alterações incluindo o novo estado da opção 3
         ConfiguracoesAudio.guardar(sliderVolume.getValue(), toggleSom.isSelected(), toggleOpcao2.isSelected(), ativa);
     }
 
@@ -117,7 +115,7 @@ public class definicoesController {
     @FXML
     void voltarMenu(ActionEvent event) {
         try {
-            App.setRoot("janela");
+            App.setRoot("janela"); // Ou "HomeScreen" consoante o nome do teu fxml inicial
         } catch (Exception e) {
             e.printStackTrace();
         }

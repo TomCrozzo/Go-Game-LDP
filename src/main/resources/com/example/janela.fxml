@@ -12,14 +12,13 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #c8844b;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.HomeScreenController">
    <left>
       <VBox prefHeight="720.0" prefWidth="628.0" style="-fx-spacing: 30; -fx-alignment: CENTER_LEFT; -fx-padding: 20;" BorderPane.alignment="CENTER">
          <children>
             <StackPane prefHeight="0.0" prefWidth="422.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="59.0" prefWidth="476.0" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="▶     NOVA PARTIDA" textFill="WHITE">
+                  <Button mnemonicParsing="false" onAction="#handleNovaPartida" prefHeight="59.0" prefWidth="476.0" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="▶    NOVA PARTIDA" textFill="WHITE">
                      <font>
                         <Font name="Calibri Bold" size="32.0" />
                      </font>
@@ -35,7 +34,7 @@
             </StackPane>
             <StackPane prefHeight="0.0" prefWidth="228.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="59.0" prefWidth="481.0" style="-fx-background-color: #ffffff; -fx-background-radius: 70px;" text="CONTINUAR JOGO">
+                  <Button mnemonicParsing="false" onAction="#handleContinuarJogo" prefHeight="59.0" prefWidth="481.0" style="-fx-background-color: #ffffff; -fx-background-radius: 70px;" text="CONTINUAR JOGO">
                      <font>
                         <Font name="Calibri Bold" size="32.0" />
                      </font>
@@ -82,7 +81,7 @@
             </StackPane>
             <StackPane prefHeight="0.0" prefWidth="39.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="59.0" prefWidth="486.0" onAction="#Definicoes" style="-fx-background-color: #ffffff; -fx-background-radius: 70px;" text="DEFINIÇÕES">
+                  <Button mnemonicParsing="false" onAction="#Definicoes" prefHeight="59.0" prefWidth="486.0" style="-fx-background-color: #ffffff; -fx-background-radius: 70px;" text="DEFINIÇÕES">
                      <font>
                         <Font name="Calibri Bold" size="32.0" />
                      </font>
@@ -106,7 +105,7 @@
             </StackPane>
             <StackPane prefHeight="0.0" prefWidth="63.0">
                <children>
-                  <Button mnemonicParsing="false" prefHeight="59.0" prefWidth="488.0" onAction="#Sair" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="SAIR" textFill="WHITE">
+                  <Button mnemonicParsing="false" onAction="#Sair" prefHeight="59.0" prefWidth="488.0" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="SAIR" textFill="WHITE">
                      <font>
                         <Font name="Calibri Bold" size="32.0" />
                      </font>

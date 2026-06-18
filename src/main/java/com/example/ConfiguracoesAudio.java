@@ -1,70 +1,76 @@
 package com.example;
 
 import java.io.File;
+import java.io.FileReader;
 import java.io.FileWriter;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 public class ConfiguracoesAudio {
-    
-    private static final String CAMINHO_ARQUIVO = "config.json";
-
-    // Valores padrão
+    // Configurações de áudio e app
     public double volume = 50.0;
-    public boolean somAtivo = false;
-    public boolean opcao2Ativa = false; // Novo
-    public boolean opcao3Ativa = false; // Novo
+    public boolean somAtivo = true;
+    public boolean opcao2Ativa = false; // Coordenadas
+    public boolean opcao3Ativa = false; // Regras simplificadas
+    
+    // Estado do Jogo para Persistência
+    public int tamanhoTabuleiro = 9; // 9, 13 ou 19
+    public String vezAtual = "PRETO";
+    public String historicoJogadas = "";
+    public int[][] matrizTabuleiro = null; // 0 = vazio, 1 = Preto, 2 = Branco
+    public int capturasPreto = 0;
+    public int capturasBranco = 0;
 
-    // Método atualizado para guardar todas as definições
-    public static void guardar(double volume, boolean somAtivo, boolean opcao2Ativa, boolean opcao3Ativa) {
-        String json = "{\n" +
-                      "  \"volume\": " + volume + ",\n" +
-                      "  \"somAtivo\": " + somAtivo + ",\n" +
-                      "  \"opcao2Ativa\": " + opcao2Ativa + ",\n" +
-                      "  \"opcao3Ativa\": " + opcao3Ativa + "\n" +
-                      "}";
-        try (FileWriter file = new FileWriter(CAMINHO_ARQUIVO)) {
-            file.write(json);
-            file.flush();
-        } catch (IOException e) {
-            System.out.println("Erro ao guardar o ficheiro de configuração: " + e.getMessage());
-        }
-    }
+    private static final String FILE_PATH = "config_jogo.json";
+    private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    // Método atualizado para carregar todas as definições
     public static ConfiguracoesAudio carregar() {
-        ConfiguracoesAudio config = new ConfiguracoesAudio();
-        File arquivo = new File(CAMINHO_ARQUIVO);
-
-        if (!arquivo.exists()) {
-            return config;
+        File file = new File(FILE_PATH);
+        if (!file.exists()) {
+            return new ConfiguracoesAudio(); // Retorna valores padrão
         }
-
-        try {
-            String conteudo = new String(Files.readAllBytes(Paths.get(CAMINHO_ARQUIVO)));
-            
-            config.volume = Double.parseDouble(buscarValorJson(conteudo, "volume"));
-            config.somAtivo = Boolean.parseBoolean(buscarValorJson(conteudo, "somAtivo"));
-            config.opcao2Ativa = Boolean.parseBoolean(buscarValorJson(conteudo, "opcao2Ativa")); // Novo
-            config.opcao3Ativa = Boolean.parseBoolean(buscarValorJson(conteudo, "opcao3Ativa")); // Novo
-            
+        try (FileReader reader = new FileReader(file)) {
+            return gson.fromJson(reader, ConfiguracoesAudio.class);
         } catch (Exception e) {
-            System.out.println("Erro ao ler ficheiro JSON, usando valores padrão: " + e.getMessage());
+            return new ConfiguracoesAudio();
         }
-        return config;
     }
 
-    private static String buscarValorJson(String json, String chave) {
-        int indexChave = json.indexOf("\"" + chave + "\"");
-        if (indexChave == -1) return "";
-        
-        int indexDoisPontos = json.indexOf(":", indexChave);
-        int indexVirgula = json.indexOf(",", indexDoisPontos);
-        if (indexVirgula == -1) {
-            indexVirgula = json.indexOf("}", indexDoisPontos);
+    public static void guardar(double volume, boolean somAtivo, boolean op2, boolean op3) {
+        ConfiguracoesAudio config = carregar();
+        config.volume = volume;
+        config.somAtivo = somAtivo;
+        config.opcao2Ativa = op2;
+        config.opcao3Ativa = op3;
+        salvarFicheiro(config);
+    }
+
+    public static void salvarEstadoJogo(int tamanho, String vez, String historico, int[][] tabuleiro, int capPreto, int capBranco) {
+        ConfiguracoesAudio config = carregar();
+        config.tamanhoTabuleiro = tamanho;
+        config.vezAtual = vez;
+        config.historicoJogadas = historico;
+        config.matrizTabuleiro = tabuleiro;
+        config.capturasPreto = capPreto;
+        config.capturasBranco = capBranco;
+        salvarFicheiro(config);
+    }
+
+    public static void limparPartida() {
+        ConfiguracoesAudio config = carregar();
+        config.vezAtual = "PRETO";
+        config.historicoJogadas = "";
+        config.matrizTabuleiro = null; // Força uma nova criação
+        config.capturasPreto = 0;
+        config.capturasBranco = 0;
+        salvarFicheiro(config);
+    }
+
+    private static void salvarFicheiro(ConfiguracoesAudio config) {
+        try (FileWriter writer = new FileWriter(FILE_PATH)) {
+            gson.toJson(config, writer);
+        } catch (Exception e) {
+            e.printStackTrace();
         }
-        
-        return json.substring(indexDoisPontos + 1, indexVirgula).replace("\"", "").trim();
     }
 }
