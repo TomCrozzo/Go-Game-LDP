@@ -32,6 +32,7 @@ public class TabuleiroController {
     private int koX = -1;
     private int koY = -1;
     private boolean coordenadasAtivas = false;
+    private int numeroJogada = 0; // Contador de jogadas para o histórico
 
     @FXML
     public void initialize() {
@@ -46,12 +47,15 @@ public class TabuleiroController {
             this.tabuleiro = config.matrizTabuleiro;
             this.vezPreto = config.vezAtual.equals("PRETO");
             this.capturasPreto = config.capturasPreto;
-            this.capturasBranco = config.capturasPreto;
+            this.capturasBranco = config.capturasBranco;
             this.historicoStr.append(config.historicoJogadas);
+            // Contar o número de jogadas já existentes no histórico
+            this.numeroJogada = contarJogadas(config.historicoJogadas);
             txtHistorico.setText(historicoStr.toString());
             rolarHistoricoParaBaixo();
         } else {
             this.tabuleiro = new int[tamanho][tamanho];
+            this.numeroJogada = 0;
         }
 
         desenharGrade();
@@ -138,6 +142,13 @@ public class TabuleiroController {
 
     }
       private void efetuarJogada(int x, int y, double espacamento) {
+        // Se está conectado a um servidor, enviar a jogada para lá
+        GameClient cliente = App.getClienteJogo();
+        if (cliente != null && cliente.estaConectado()) {
+            cliente.enviarJogada(x, y);
+            return; // Aguardar resposta do servidor
+        }
+
         int jogadorAtual = vezPreto ? 1 : 2;
 
         // 1. Simula a jogada temporariamente para validação completa
@@ -173,9 +184,7 @@ public class TabuleiroController {
             java.util.Set<String> liberdadesAtuais = new java.util.HashSet<>();
             buscarGrupoELiberdades(x, y, jogadorAtual, grupoAtual, liberdadesAtuais, new boolean[tamanho][tamanho]);
             
-            // CORREÇÃO: Remove o próprio ponto jogado da lista de liberdades calculadas (autoverificação fantasma)
-            liberdadesAtuais.remove(x + "," + y);
-
+            // Verifica se o grupo possui liberdades (espaços vazios adjacentes)
             if (liberdadesAtuais.isEmpty()) {
                 tabuleiro[x][y] = 0; // Desfaz imediatamente a simulação
                 System.out.println("Jogada ilegal: O grupo não possui liberdades (Suicídio)!");
@@ -206,7 +215,9 @@ public class TabuleiroController {
             java.util.Set<String> liberdadesAtual = new java.util.HashSet<>();
             buscarGrupoELiberdades(x, y, jogadorAtual, grupoAtual, liberdadesAtual, new boolean[tamanho][tamanho]);
             
-            if (grupoAtual.size() == 1 && liberdadesAtual.size() == 1) {
+            // Regra do KO: se capturou 1 pedra e o grupo ficou com apenas 1 liberdade
+            // o oponente não pode jogar nessa liberdade (seria recaptura imediata)
+            if (liberdadesAtual.size() == 1) {
                 koX = ultimoXCapturado;
                 koY = ultimoYCapturado;
             } else {
@@ -219,9 +230,10 @@ public class TabuleiroController {
         }
 
         // 6. Registo em Notação de Coordenadas e finalização da jogada real
+        numeroJogada++;
         char coluna = (char) ('A' + x);
         int linha = tamanho - y;
-        String jogada = (vezPreto ? "● " : "○ ") + coluna + linha + "\n";
+        String jogada = numeroJogada + ". " + (vezPreto ? "● " : "○ ") + coluna + linha + "\n";
         historicoStr.append(jogada);
         txtHistorico.setText(historicoStr.toString());
         rolarHistoricoParaBaixo(); 
@@ -245,33 +257,10 @@ public class TabuleiroController {
             btnVez.setStyle("-fx-background-color: #ffffff; -fx-text-fill: black; -fx-font-size: 25px; -fx-font-family: calibri; -fx-font-weight: bold; -fx-background-radius: 30;");
         }
 
-        int territorioPreto = 0;
-        int territorioBranco = 0;
-        boolean[][] visitadoVazio = new boolean[tamanho][tamanho];
-
-        for (int i = 0; i < tamanho; i++) {
-            for (int j = 0; j < tamanho; j++) {
-                if (tabuleiro[i][j] == 0 && !visitadoVazio[i][j]) {
-                    java.util.List<int[]> zonaVazia = new java.util.ArrayList<>();
-                    java.util.Set<Integer> coresAoRedor = new java.util.HashSet<>();
-
-                    buscarTerritorio(i, j, zonaVazia, coresAoRedor, visitadoVazio);
-
-                    if (coresAoRedor.size() == 1 && coresAoRedor.contains(1)) {
-                        territorioPreto += zonaVazia.size();
-                    } 
-                    else if (coresAoRedor.size() == 1 && coresAoRedor.contains(2)) {
-                        territorioBranco += zonaVazia.size();
-                    }
-                }
-            }
-        }
-
-        int pontosP = territorioPreto + capturasPreto;
-        int pontosB = territorioBranco + capturasBranco;
-
-        txtPontosPreto.setText("Preto: " + pontosP + " pontos | " + capturasPreto + " peças capturadas");
-        txtPontosBranco.setText("Branco: " + pontosB + " pontos | " + capturasBranco + " peças capturadas");
+        // Durante o jogo, mostrar apenas as capturas (peças capturadas)
+        // O cálculo de território é feito apenas no fim do jogo
+        txtPontosPreto.setText("Preto: " + capturasPreto + " peças capturadas");
+        txtPontosBranco.setText("Branco: " + capturasBranco + " peças capturadas");
     }
 
     private void buscarTerritorio(int x, int y, java.util.List<int[]> zonaVazia, java.util.Set<Integer> coresAoRedor, boolean[][] visitado) {
@@ -323,63 +312,7 @@ public class TabuleiroController {
         containerTabuleiro.getChildren().add(pedra);
     }
 
-    private void verificarCapturas(int x, int y) {
-        int oponente = vezPreto ? 2 : 1;
-        int[][] direcoes = {{1,0}, {-1,0}, {0,1}, {0,-1}};
-        
-        boolean[][] processado = new boolean[tamanho][tamanho];
-        
-        int totalPedrasCapturadasNestaJogada = 0;
-        int ultimoXCapturado = -1;
-        int ultimoYCapturado = -1;
 
-        for (int[] d : direcoes) {
-            int nx = x + d[0], ny = y + d[1];
-            
-            if (nx >= 0 && nx < tamanho && ny >= 0 && ny < tamanho) {
-                if (tabuleiro[nx][ny] == oponente && !processado[nx][ny]) {
-                    
-                    java.util.List<int[]> grupo = new java.util.ArrayList<>();
-                    java.util.Set<String> liberdades = new java.util.HashSet<>();
-                    
-                    // CORREÇÃO: Apenas a chamada correta ao teu método DFS
-                    buscarGrupoELiberdades(nx, ny, oponente, grupo, liberdades, new boolean[tamanho][tamanho]);
-                    
-                    for (int[] peca : grupo) {
-                        processado[peca[0]][peca[1]] = true;
-                    }
-
-                    if (liberdades.isEmpty()) {
-                        for (int[] peca : grupo) {
-                            tabuleiro[peca[0]][peca[1]] = 0; 
-                            
-                            totalPedrasCapturadasNestaJogada++;
-                            ultimoXCapturado = peca[0];
-                            ultimoYCapturado = peca[1];
-                        }
-                    }
-                }
-            }
-        }
-
-        // VALIDAÇÃO DA REGRA DO KO
-        if (totalPedrasCapturadasNestaJogada == 1) {
-            java.util.List<int[]> grupoAtual = new java.util.ArrayList<>();
-            java.util.Set<String> liberdadesAtual = new java.util.HashSet<>();
-            buscarGrupoELiberdades(x, y, tabuleiro[x][y], grupoAtual, liberdadesAtual, new boolean[tamanho][tamanho]);
-            
-            if (liberdadesAtual.size() == 1) {
-                koX = ultimoXCapturado;
-                koY = ultimoYCapturado;
-            } else {
-                koX = -1;
-                koY = -1;
-            }
-        } else {
-            koX = -1;
-            koY = -1;
-        }
-    }
 
     private void buscarGrupoELiberdades(int x, int y, int cor, java.util.List<int[]> grupo, java.util.Set<String> liberdades, boolean[][] visitado) {
         visitado[x][y] = true;
@@ -399,5 +332,44 @@ public class TabuleiroController {
         }
     }
 
+    private int contarJogadas(String historico) {
+        if (historico == null || historico.isEmpty()) {
+            return 0;
+        }
+        // Conta linhas que começam com um número (formato: "1. ●", "2. ○", etc)
+        return (int) historico.lines()
+                .filter(linha -> linha.matches("^\\d+\\.\\s+[●○].*"))
+                .count();
+    }
 
+    public synchronized void receberJogadaRemota(int x, int y, int jogador) {
+        // Processar a jogada recebida do servidor
+        tabuleiro[x][y] = jogador;
+        
+        numeroJogada++;
+        char coluna = (char) ('A' + x);
+        int linha = tamanho - y;
+        String jogada = numeroJogada + ". " + (jogador == 1 ? "● " : "○ ") + coluna + linha + "\n";
+        historicoStr.append(jogada);
+        
+        javafx.application.Platform.runLater(() -> {
+            desenharGrade();
+            atualizarInterface();
+        });
+    }
+
+    public synchronized void atualizarHistoricoRemoto(String historico) {
+        historicoStr = new StringBuilder(historico);
+        javafx.application.Platform.runLater(() -> {
+            txtHistorico.setText(historicoStr.toString());
+            rolarHistoricoParaBaixo();
+        });
+    }
+
+    public synchronized void atualizarVezRemota(int jogador) {
+        vezPreto = (jogador == 1);
+        javafx.application.Platform.runLater(() -> {
+            atualizarInterface();
+        });
+    }
 }

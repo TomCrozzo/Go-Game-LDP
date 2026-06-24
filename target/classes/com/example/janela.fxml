@@ -55,9 +55,25 @@
                   </Button>
                </children>
             </StackPane>
+            <StackPane prefHeight="0.0" prefWidth="228.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#handleJogarEmRede" prefHeight="59.0" prefWidth="481.0" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="🌐 JOGAR EM REDE" textFill="WHITE">
+                     <font>
+                        <Font name="Calibri Bold" size="32.0" />
+                     </font>
+                     <effect>
+                        <DropShadow height="0.0" offsetY="10.0" radius="0.0" spread="1.0" width="0.0">
+                           <color>
+                              <Color red="0.2666666805744171" green="0.23529411852359772" blue="0.23529411852359772" />
+                           </color>
+                        </DropShadow>
+                     </effect>
+                  </Button>
+               </children>
+            </StackPane>
             <StackPane prefHeight="0.0" prefWidth="59.0">
                <children>
-                  <Button mnemonicParsing="false" onAction="#Regra" prefHeight="59.0" prefWidth="485.0" style="-fx-background-color: #666666; -fx-background-radius: 70px;" text="REGRAS" textFill="WHITE">
+                  <Button mnemonicParsing="false" onAction="#Regra" prefHeight="59.0" prefWidth="485.0" style="-fx-background-color: #ffffff; -fx-background-radius: 70px;" text="REGRAS" textFill="BLACK">
                      <font>
                         <Font name="Calibri Bold" size="32.0" />
                      </font>

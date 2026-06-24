@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ConexaoController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
+   <Label text="Modo Multiplayer - Go Game" textAlignment="CENTER">
+      <font>
+         <Font name="Calibri" size="28.0" />
+      </font>
+   </Label>
+
+   <VBox spacing="15.0" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 20;">
+      <Label text="Conectar como Cliente" textAlignment="CENTER">
+         <font>
+            <Font name="Calibri" size="18.0" />
+         </font>
+      </Label>
+
+      <HBox spacing="10.0">
+         <Label text="IP do Servidor:" prefWidth="120.0" />
+         <TextField fx:id="txtServidorIP" prefWidth="300.0" />
+      </HBox>
+
+      <HBox spacing="10.0">
+         <Label text="Porta:" prefWidth="120.0" />
+         <TextField fx:id="txtServidorPorta" prefWidth="300.0" />
+      </HBox>
+
+      <Button fx:id="btnConectar" onAction="#conectarComoCliente" prefWidth="430.0" style="-fx-font-size: 16px; -fx-padding: 10px;" text="Conectar ao Servidor" />
+   </VBox>
+
+   <Label text="OU" textAlignment="CENTER" style="-fx-font-weight: bold;">
+      <font>
+         <Font name="Calibri" size="16.0" />
+      </font>
+   </Label>
+
+   <VBox spacing="15.0" style="-fx-border-color: #cccccc; -fx-border-radius: 5; -fx-padding: 20;">
+      <Label text="Modo Servidor" textAlignment="CENTER">
+         <font>
+            <Font name="Calibri" size="18.0" />
+         </font>
+      </Label>
+
+      <Label text="Iniciar como servidor e aguardar conexões de outro jogador" textAlignment="CENTER" wrapText="true" />
+
+      <Button fx:id="btnServidor" onAction="#iniciarServidor" prefWidth="430.0" style="-fx-font-size: 16px; -fx-padding: 10px;" text="Iniciar Servidor" />
+   </VBox>
+
+   <Label fx:id="lblStatus" text="Pronto" textAlignment="CENTER" wrapText="true">
+      <font>
+         <Font name="Calibri" size="12.0" />
+      </font>
+   </Label>
+
+   <Button onAction="#voltarMenu" prefWidth="100.0" text="Voltar" />
+</VBox>

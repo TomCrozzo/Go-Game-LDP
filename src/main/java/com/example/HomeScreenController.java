@@ -79,4 +79,13 @@ public class HomeScreenController {
             e.printStackTrace();
         }
     }
-}
+
+    @FXML
+    void handleJogarEmRede(ActionEvent event) {
+        try {
+            App.setRoot("conexao");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    }

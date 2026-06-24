@@ -15,6 +15,7 @@ import java.io.IOException;
 public class App extends Application {
 
     private static Scene scene;
+    private static GameClient clienteJogo = null;
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -33,6 +34,14 @@ public class App extends Application {
     private static Parent loadFXML(String fxml) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
         return fxmlLoader.load();
+    }
+
+    public static void setClienteJogo(GameClient cliente) {
+        clienteJogo = cliente;
+    }
+
+    public static GameClient getClienteJogo() {
+        return clienteJogo;
     }
 
     public static void main(String[] args) {
