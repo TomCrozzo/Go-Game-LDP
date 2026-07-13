@@ -1,17 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.paint.Color?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-<?import javafx.scene.control.TextArea?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #c8844b;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.TabuleiroController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" style="-fx-background-color: #c8844b;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.TabuleiroController">
    <children>    
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#856953" height="100.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="1280.0" />
       
@@ -25,20 +24,16 @@
          </effect>
       </Button>
       
-      <Button layoutX="487.0" layoutY="642.0" mnemonicParsing="false" onAction="#handleDesistir" prefHeight="42.0" prefWidth="269.0" style="-fx-background-color: #666666; -fx-font-size: 25px; -fx-font-family: calibri; -fx-font-weight: bold; -fx-background-radius: 30; -fx-text-fill: white;" text="DESISTIR">
-         <effect>
-            <DropShadow height="0.0" offsetY="10.0" radius="0.0" spread="1.0" width="0.0"><color><Color red="0.266" green="0.235" blue="0.235" /></color></DropShadow>
-         </effect>
-      </Button>
+      <Button layoutX="487.0" layoutY="642.0" mnemonicParsing="false" onAction="#handlePassarVez" prefHeight="42.0" prefWidth="269.0" style="-fx-background-color: #666666; -fx-font-size: 25px; -fx-font-family: calibri; -fx-font-weight: bold; -fx-background-radius: 30; -fx-text-fill: white;" text="PASSAR VEZ">
+      <effect>
+         <DropShadow height="0.0" offsetY="10.0" radius="0.0" spread="1.0" width="0.0"><color><Color red="0.266" green="0.235" blue="0.235" /></color></DropShadow>
+      </effect>
+   </Button>
 
       <Pane fx:id="containerTabuleiro" layoutX="50.0" layoutY="120.0" prefHeight="500.0" prefWidth="500.0" style="-fx-background-color: #df9b59; -fx-border-color: #856953; -fx-border-width: 2;" />
 
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#c8844b" height="588.0" layoutX="842.0" layoutY="111.0" stroke="BLACK" strokeType="INSIDE" width="407.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#856953" height="51.0" layoutX="842.0" layoutY="111.0" stroke="BLACK" strokeType="INSIDE" width="407.0" />
-      
-      <Text fill="WHITE" layoutX="968.0" layoutY="149.0" strokeType="OUTSIDE" strokeWidth="0.0" text="sua vez">
-         <font><Font name="Calibri Bold" size="51.0" /></font>
-      </Text>
       
       <Button fx:id="btnVez" layoutX="862.0" layoutY="183.0" mnemonicParsing="false" prefHeight="84.0" prefWidth="370.0" style="-fx-background-color: #222222; -fx-font-size: 25px; -fx-font-family: calibri; -fx-font-weight: bold; -fx-background-radius: 30; -fx-text-fill: white;" text="VEZ: PRETO">
          <effect>
@@ -63,5 +58,11 @@
       </Text>
       
       <TextArea fx:id="txtHistorico" editable="false" layoutX="880.0" layoutY="555.0" prefHeight="85.0" prefWidth="334.0" style="-fx-control-inner-background: #555555; -fx-text-fill: white; -fx-font-size: 16px;" wrapText="true" />
+
+      <!-- Mensagem de erro/aviso — aparece por 3 segundos e desaparece -->
+      <Text fx:id="txtMensagemErro" layoutX="862.0" layoutY="670.0" strokeType="OUTSIDE" strokeWidth="0.0" text="" wrappingWidth="370.0">
+         <font><Font name="Calibri Bold" size="18.0" /></font>
+         <fill><Color red="1.0" green="0.3" blue="0.3" /></fill>
+      </Text>
    </children>
 </AnchorPane>
