@@ -63,9 +63,10 @@ public class HomeScreenController {
 
     @FXML
     void handleNovaPartida(ActionEvent event) {
-        ConfiguracoesAudio.limparPartida();
+        // A limpeza da partida só acontece depois de confirmar o servidor (ver ConectarController)
+        ConectarController.novaPartida = true;
         try {
-            App.setRoot("tabuleiro");
+            App.setRoot("conectar");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -73,8 +74,9 @@ public class HomeScreenController {
 
     @FXML
     void handleContinuarJogo(ActionEvent event) {
+        ConectarController.novaPartida = false;
         try {
-            App.setRoot("tabuleiro");
+            App.setRoot("conectar");
         } catch (Exception e) {
             e.printStackTrace();
         }
