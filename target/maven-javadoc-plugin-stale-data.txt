@@ -1,0 +1,49 @@
+-J-Duser.language=
+-J-Duser.country=
+@options
+@packages
+@argfile
+--no-fonts
+--class-path
+'C:/Users/thoma/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21.jar'
+--module-path
+'C:/Users/thoma/.m2/repository/org/openjfx/javafx-fxml/21/javafx-fxml-21-win.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-media/21/javafx-media-21-win.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-base/21/javafx-base-21-win.jar;C:/Users/thoma/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21-win.jar;C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/target/classes;C:/Users/thoma/.m2/repository/org/openjfx/javafx-controls/21/javafx-controls-21-win.jar;C:/Users/thoma/.m2/repository/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar'
+--patch-module
+com.example='C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/src/main/java;C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/target/generated-sources/annotations'
+-encoding
+'UTF-8'
+-protected
+-source
+'21'
+--module-source-path
+'C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/target/reports/apidocs/src'
+-author
+-bottom
+'Copyright &#169; 2026. All rights reserved.'
+-charset
+'UTF-8'
+-d
+'C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/target/reports/apidocs'
+-docencoding
+'UTF-8'
+-doctitle
+'demo 1.0-SNAPSHOT API'
+-use
+-version
+-windowtitle
+'demo 1.0-SNAPSHOT API'
+com.example
+'C:/Users/thoma/Desktop/faculdade/LDP/GoGame/demo/src/main/java/module-info.java'
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\allclasses-index.html = 1784038997621
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\allpackages-index.html = 1784038997623
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\element-list = 1784038997563
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\help-doc.html = 1784038997647
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\index-all.html = 1784038997640
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\index.html = 1784038997643
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\member-search-index.js = 1784038997627
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\module-search-index.js = 1784038997624
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\overview-tree.html = 1784038997609
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\package-search-index.js = 1784038997625
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\search.html = 1784038997642
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\tag-search-index.js = 1784038997628
+C:\Users\thoma\Desktop\faculdade\LDP\GoGame\demo\target\reports\apidocs\type-search-index.js = 1784038997625
