@@ -19,7 +19,7 @@ public class TabuleiroController {
     @FXML private Text txtPontosPreto;
     @FXML private Text txtPontosBranco;
     @FXML private TextArea txtHistorico;
-    @FXML private Text txtMensagemErro; 
+    @FXML private Text txtMensagemErro; // <- novo campo no FXML
 
     private int passesSeguidos = 0;
     private int tamanho;
@@ -51,7 +51,7 @@ public class TabuleiroController {
 
         this.tamanho = config.tamanhoTabuleiro;
         this.coordenadasAtivas = config.opcao2Ativa;
-        this.regrasSimplificadas = config.opcao3Ativa; // <-- NOVO
+        this.regrasSimplificadas = config.opcao3Ativa; 
 
         textoModo.setText("囲碁 Go — Modo: " + tamanho + "x" + tamanho);
 
