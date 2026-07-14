@@ -19,7 +19,7 @@ public class TabuleiroController {
     @FXML private Text txtPontosPreto;
     @FXML private Text txtPontosBranco;
     @FXML private TextArea txtHistorico;
-    @FXML private Text txtMensagemErro; // <- novo campo no FXML
+    @FXML private Text txtMensagemErro; 
 
     private int passesSeguidos = 0;
     private int tamanho;
@@ -33,8 +33,9 @@ public class TabuleiroController {
     private int koX = -1;
     private int koY = -1;
     private boolean coordenadasAtivas = false;
+    private boolean regrasSimplificadas = false; 
 
-    // Temporizador para apagar a mensagem de erro automaticamente
+    
     private javafx.animation.PauseTransition erroTimer =
         new javafx.animation.PauseTransition(javafx.util.Duration.seconds(3));
 
@@ -50,6 +51,7 @@ public class TabuleiroController {
 
         this.tamanho = config.tamanhoTabuleiro;
         this.coordenadasAtivas = config.opcao2Ativa;
+        this.regrasSimplificadas = config.opcao3Ativa; // <-- NOVO
 
         textoModo.setText("囲碁 Go — Modo: " + tamanho + "x" + tamanho);
 
@@ -160,7 +162,7 @@ public class TabuleiroController {
                     Circle cliqueRegiao = new Circle((i + 1) * espacamento, (j + 1) * espacamento, espacamento / 2.5);
                     cliqueRegiao.setFill(Color.TRANSPARENT);
                     cliqueRegiao.setOnMouseEntered(e -> {
-                        if (tabuleiro[x][y] == 0 && !(x == koX && y == koY))
+                        if (tabuleiro[x][y] == 0 && (regrasSimplificadas || !(x == koX && y == koY)))
                             cliqueRegiao.setFill(Color.web(vezPreto ? "#00000055" : "#ffffff55"));
                     });
                     cliqueRegiao.setOnMouseExited(e -> cliqueRegiao.setFill(Color.TRANSPARENT));
@@ -170,7 +172,7 @@ public class TabuleiroController {
                             return;
                         }
                         if (tabuleiro[x][y] != 0) return;
-                        if (x == koX && y == koY) {
+                        if (!regrasSimplificadas && x == koX && y == koY) {
                             mostrarErro("⚠ Jogada ilegal: Regra do KO!");
                             return;
                         }
@@ -207,7 +209,7 @@ public class TabuleiroController {
             }
         }
 
-        if (gruposParaCapturar.isEmpty()) {
+        if (gruposParaCapturar.isEmpty() && !regrasSimplificadas) {
             java.util.List<int[]> grupoAtual = new java.util.ArrayList<>();
             java.util.Set<String> liberdadesAtuais = new java.util.HashSet<>();
             buscarGrupoELiberdades(x, y, jogadorAtual, grupoAtual, liberdadesAtuais, new boolean[tamanho][tamanho]);
@@ -233,7 +235,7 @@ public class TabuleiroController {
             }
         }
 
-        if (totalCapturadas == 1) {
+        if (!regrasSimplificadas && totalCapturadas == 1) {
             java.util.List<int[]> grupoAtual = new java.util.ArrayList<>();
             java.util.Set<String> liberdadesAtual = new java.util.HashSet<>();
             buscarGrupoELiberdades(x, y, jogadorAtual, grupoAtual, liberdadesAtual, new boolean[tamanho][tamanho]);

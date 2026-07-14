@@ -7,8 +7,64 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.media.MediaPlayer;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.input.MouseEvent;
 
 public class definicoesController {
+
+    // mostra as informações das regras ao cliclar na interrogação
+
+    private void mostrarInfo(String titulo, String mensagem) {
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle(titulo);
+        alert.setHeaderText(titulo);
+        alert.setContentText(mensagem);
+        alert.showAndWait();
+    }
+
+    @FXML
+    void mostrarInfoTamanho(MouseEvent event) {
+        mostrarInfo("Tamanho do Tabuleiro",
+            "Define o tamanho da grade de jogo:\n\n" +
+            "• 9x9 (Iniciante) — partidas curtas, ótimo para aprender.\n" +
+            "• 13x13 (Intermédio) — equilíbrio entre duração e estratégia.\n" +
+            "• 19x19 (Padrão) — tamanho oficial usado em competições.");
+    }
+
+    @FXML
+    void mostrarInfoSom(MouseEvent event) {
+        mostrarInfo("Som do Jogo",
+            "Ativa ou desativa a música e os efeitos sonoros do jogo. " +
+            "Quando desativado, o controlo de volume fica bloqueado até " +
+            "voltares a ativar o som.");
+    }
+
+    @FXML
+    void mostrarInfoCoordenadas(MouseEvent event) {
+        mostrarInfo("Mostrar Coordenadas",
+            "Quando ativado, mostra as letras (colunas) e os números (linhas) " +
+            "à volta do tabuleiro, facilitando identificar cada interseção " +
+            "durante o jogo.");
+    }
+
+    @FXML
+    void mostrarInfoRegrasSimplificadas(MouseEvent event) {
+        mostrarInfo("Regras Simplificadas",
+            "Ativa um modo mais permissivo, pensado para iniciantes:\n\n" +
+            "• A regra de suicídio deixa de ser aplicada — podes jogar numa " +
+            "posição sem liberdades.\n" +
+            "• A regra de KO deixa de ser aplicada — podes recapturar " +
+            "imediatamente numa situação de KO.\n\n" +
+            "Recomendado apenas para quem ainda está a aprender o jogo.");
+    }
+
+    @FXML
+    void mostrarInfoVolume(MouseEvent event) {
+        mostrarInfo("Volume do Jogo",
+            "Ajusta o volume da música e dos efeitos sonoros. " +
+            "Só fica disponível quando o \"Som do Jogo\" está ativado.");
+    }
 
     @FXML private ToggleButton toggleSom;
     @FXML private ToggleButton toggleOpcao2;
